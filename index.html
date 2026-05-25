@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Responsive Webdesign – Grundlagen, Mobile-First, Media Queries, Grid, Flexbox, Best Practices und interaktive Demos.">
+  <title>Responsive Webdesign</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Fira+Code:wght@400;700&family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- =============================================
+       STYLES: Viewport-Breakpoint-Tester (integriert)
+       ============================================= -->
+  <style>
+    /* Breakpoint-Tester – Hintergrundfarben */
+    .bp-demo-wrap {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(0,0,0,0.08);
+      background: #f4f4f4;
+      transition: background 0.3s ease;
+    }
+    .bp-demo-wrap.bp-mobile     { background: #ffd6d6; }
+    .bp-demo-wrap.bp-wide-mobile { background: #ffe8b6; }
+    .bp-demo-wrap.bp-tablet     { background: #fff3bf; }
+    .bp-demo-wrap.bp-desktop    { background: #d3f9d8; }
+    .bp-demo-wrap.bp-monitor    { background: #dbe4ff; }
+
+    .bp-inner {
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 340px;
+      text-align: center;
+      gap: 1rem;
+    }
+
+    .bp-title {
+      font-size: clamp(1.2rem, 3vw, 2rem);
+      font-weight: 800;
+    }
+
+    .bp-cards {
+      display: grid;
+      gap: 0.75rem;
+      width: 100%;
+      max-width: 600px;
+    }
+
+    .bp-card {
+      padding: 0.85rem 1.25rem;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(4px);
+      font-size: 1rem;
+    }
+
+    .bp-card strong {
+      display: block;
+      font-size: 1.1rem;
+    }
+
+    .bp-hint {
+      font-size: 0.85rem;
+      opacity: 0.6;
+      margin-top: 0.25rem;
+    }
+
+    /* Seitliche Indikatoren im Tester */
+    .bp-side-indicators {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      pointer-events: none;
+    }
+    .bp-side {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 0.75rem 0.5rem;
+      background: rgba(0,0,0,0.7);
+      color: white;
+      border-radius: 8px;
+    }
+    .bp-side.left  { left: 10px; }
+    .bp-side.right { right: 10px; }
+  </style>
+
+  <!-- =============================================
+       STYLES: CSS Layout Playground (integriert)
+       ============================================= -->
+  <style>
+    .layout-playground-wrap {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+
+    /* Alle Layout-Playground-Regeln sind auf .lp- Klassen begrenzt */
+    .lp-root {
+      --lp-bg: #f4f2ee;
+      --lp-surface: #ffffff;
+      --lp-surface2: #ece8e1;
+      --lp-border: rgba(20,20,25,.1);
+      --lp-border-hi: rgba(20,20,25,.2);
+      --lp-text: #16161b;
+      --lp-muted: #74717c;
+      --lp-grid-hue: 349;
+      --lp-flex-hue: 145;
+      --lp-media-hue: 218;
+      --lp-c-grid: hsl(349, 86%, 57%);
+      --lp-c-flex: hsl(145, 64%, 42%);
+      --lp-c-media: hsl(218, 82%, 56%);
+      --lp-c-grid-bg: hsl(349, 70%, 96%);
+      --lp-c-flex-bg: hsl(145, 55%, 95%);
+      --lp-c-media-bg: hsl(218, 75%, 96%);
+      --lp-radius: 16px;
+      --lp-radius-sm: 10px;
+      --lp-radius-lg: 24px;
+      --lp-ease-out: cubic-bezier(.16, 1, .3, 1);
+      font-family: 'DM Sans', sans-serif;
+      background: radial-gradient(circle at top left, rgba(255,255,255,.8), transparent 320px), var(--lp-bg);
+      color: var(--lp-text);
+      font-size: 14px;
+    }
+
+    .lp-root.dark {
+      --lp-bg: #0d0d0f;
+      --lp-surface: #141417;
+      --lp-surface2: #1c1c22;
+      --lp-border: rgba(255,255,255,.08);
+      --lp-border-hi: rgba(255,255,255,.15);
+      --lp-text: #f0f0f3;
+      --lp-muted: #6b6b7a;
+      --lp-c-grid: hsl(349, 90%, 65%);
+      --lp-c-flex: hsl(145, 75%, 55%);
+      --lp-c-media: hsl(218, 90%, 65%);
+      --lp-c-grid-bg: hsl(349, 60%, 10%);
+      --lp-c-flex-bg: hsl(145, 50%, 9%);
+      --lp-c-media-bg: hsl(218, 55%, 10%);
+      background: radial-gradient(circle at top left, rgba(255,255,255,.05), transparent 320px), var(--lp-bg);
+    }
+
+    .lp-header {
+      padding: 16px 24px;
+      background: color-mix(in srgb, var(--lp-surface) 92%, transparent);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--lp-border);
+      display: grid;
+      gap: 12px;
+    }
+
+    .lp-header-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+
+    .lp-wordmark {
+      font-family: 'Space Mono', monospace;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      white-space: nowrap;
+      color: var(--lp-text);
+    }
+    .lp-wordmark span { color: var(--lp-muted); font-weight: 400; }
+
+    .lp-tab-group, .lp-theme-toggle {
+      display: flex;
+      background: var(--lp-surface2);
+      border: 1px solid var(--lp-border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .lp-theme-toggle { margin-left: auto; }
+
+    .lp-tab-btn, .lp-theme-btn, .lp-mode-btn {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 0;
+      background: transparent;
+      color: var(--lp-muted);
+      cursor: pointer;
+      transition: .18s;
+      white-space: nowrap;
+    }
+    .lp-tab-btn.active, .lp-theme-btn.active {
+      background: var(--lp-surface);
+      color: var(--lp-text);
+      box-shadow: 0 1px 4px rgba(0,0,0,.08);
+    }
+    .lp-root.dark .lp-tab-btn.active,
+    .lp-root.dark .lp-theme-btn.active { background: var(--lp-border-hi); box-shadow: none; }
+
+    .lp-mode-group { display: flex; gap: 6px; flex-wrap: wrap; }
+    .lp-mode-btn {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      border: 1px solid var(--lp-border);
+      text-transform: uppercase;
+      color: var(--lp-muted);
+    }
+    .lp-mode-btn[data-lp-layout="grid"].active { color: var(--lp-c-grid); border-color: var(--lp-c-grid); background: var(--lp-c-grid-bg); }
+    .lp-mode-btn[data-lp-layout="flex"].active { color: var(--lp-c-flex); border-color: var(--lp-c-flex); background: var(--lp-c-flex-bg); }
+    .lp-mode-btn[data-lp-size].active          { color: var(--lp-c-media); border-color: var(--lp-c-media); background: var(--lp-c-media-bg); }
+
+    .lp-controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .lp-control {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--lp-surface2);
+      border: 1px solid var(--lp-border);
+      border-radius: 10px;
+      padding: 6px 10px;
+    }
+    .lp-control label {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: .08em;
+      color: var(--lp-muted);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .lp-control.disabled { opacity: 0.4; pointer-events: none; }
+
+    .lp-root select {
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      border: 0;
+      background: transparent;
+      color: var(--lp-text);
+      outline: 0;
+      cursor: pointer;
+    }
+    .lp-root select option { background: var(--lp-surface2); }
+
+    .lp-slider-wrap { display: flex; align-items: center; gap: 8px; }
+    .lp-slider-val {
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      color: var(--lp-text);
+      min-width: 38px;
+      text-align: right;
+    }
+    .lp-root input[type="range"] { width: 88px; accent-color: var(--lp-text); }
+
+    .lp-main {
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      min-height: 520px;
+      overflow: hidden;
+    }
+    .lp-demo { padding: 24px; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; background: var(--lp-bg); }
+    .lp-demo-card {
+      background: color-mix(in srgb, var(--lp-surface) 96%, transparent);
+      border: 1px solid var(--lp-border);
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.06);
+      animation: lp-rise .3s var(--lp-ease-out) both;
+    }
+    .lp-root.dark .lp-demo-card { box-shadow: none; }
+
+    @keyframes lp-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    .lp-demo-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 16px; gap: 16px; }
+    .lp-demo-title { font-family: 'Space Mono', monospace; font-size: 13px; font-weight: 700; }
+    .lp-demo-subtitle { font-size: 12px; color: var(--lp-muted); text-align: right; }
+
+    .lp-grid-demo {
+      display: grid;
+      min-height: 280px;
+      border-radius: var(--lp-radius);
+      border: 1px solid hsl(349, 60%, 75%);
+      background: linear-gradient(90deg, rgba(255,255,255,.24), transparent), var(--lp-c-grid-bg);
+      padding: 12px;
+      gap: 10px;
+      transition: .3s var(--lp-ease-out);
+      position: relative;
+    }
+    .lp-root.dark .lp-grid-demo { border-color: hsl(349, 60%, 25%); }
+    .lp-grid-item {
+      background: var(--lp-c-grid);
+      color: hsl(349, 20%, 10%);
+      border-radius: var(--lp-radius-sm);
+      display: grid;
+      place-items: center;
+      font-family: 'Space Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      min-height: 54px;
+      transition: .3s var(--lp-ease-out);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.22);
+    }
+    .lp-grid-item:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.35), 0 8px 20px rgba(0,0,0,.08); }
+    .lp-grid-demo.dim .lp-grid-item { opacity: .42; }
+    .lp-grid-demo.dim .lp-grid-item.active-col {
+      opacity: 1;
+      outline: 2px solid var(--lp-c-grid);
+      outline-offset: -2px;
+      filter: brightness(1.06);
+      transform: translateY(-2px);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.35), 0 8px 20px rgba(0,0,0,.08);
+    }
+
+    .lp-flex-demo {
+      display: flex;
+      min-height: 200px;
+      border-radius: var(--lp-radius);
+      border: 1px solid hsl(145, 45%, 72%);
+      background: var(--lp-c-flex-bg);
+      padding: 12px;
+      transition: .3s var(--lp-ease-out);
+      position: relative;
+      overflow: hidden;
+    }
+    .lp-flex-demo::before {
+      content: 'main axis';
+      position: absolute;
+      left: 14px; top: 10px;
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--lp-c-flex);
+      opacity: .75;
+    }
+    .lp-flex-demo::after {
+      content: '';
+      position: absolute;
+      left: 14px; top: 30px;
+      width: 84px; height: 2px;
+      border-radius: 99px;
+      background: var(--lp-c-flex);
+      opacity: .75;
+    }
+    .lp-flex-demo.is-column::after { width: 2px; height: 84px; }
+    .lp-root.dark .lp-flex-demo { border-color: hsl(145, 50%, 22%); }
+    .lp-flex-item {
+      width: 72px;
+      min-height: 60px;
+      background: var(--lp-c-flex);
+      color: hsl(145, 20%, 10%);
+      border-radius: var(--lp-radius-sm);
+      display: grid;
+      place-items: center;
+      font-family: 'Space Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+      transition: .3s var(--lp-ease-out);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.22);
+    }
+    .lp-flex-item:hover { transform: translateY(-2px); }
+    .lp-axis-info { display: flex; gap: 12px; margin-top: 12px; flex-wrap: wrap; }
+    .lp-axis-badge {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--lp-text) 6%, transparent);
+      color: var(--lp-muted);
+    }
+
+    .lp-viewport-shell {
+      background: var(--lp-c-media-bg);
+      border: 1px solid hsl(218, 55%, 75%);
+      border-radius: var(--lp-radius);
+      padding: 16px;
+      min-height: 280px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      position: relative;
+    }
+    .lp-root.dark .lp-viewport-shell { border-color: hsl(218, 55%, 25%); }
+    .lp-viewport-label {
+      position: absolute;
+      top: 10px; right: 12px;
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      color: var(--lp-c-media);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .lp-viewport-frame {
+      width: 100%;
+      background: color-mix(in srgb, var(--lp-c-media-bg) 70%, var(--lp-surface));
+      border: 1px solid hsl(218, 45%, 78%);
+      border-radius: var(--lp-radius-sm);
+      padding: 12px;
+      transition: max-width .45s var(--lp-ease-out);
+    }
+    .lp-root.dark .lp-viewport-frame { background: hsl(218, 30%, 13%); border-color: hsl(218, 40%, 22%); }
+    .lp-viewport-frame.desktop { max-width: 100%; }
+    .lp-viewport-frame.tablet  { max-width: 480px; }
+    .lp-viewport-frame.mobile  { max-width: 260px; }
+    .lp-media-grid { display: grid; gap: 8px; transition: .45s var(--lp-ease-out); }
+    .lp-viewport-frame.desktop .lp-media-grid { grid-template-columns: repeat(3, 1fr); }
+    .lp-viewport-frame.tablet  .lp-media-grid { grid-template-columns: repeat(2, 1fr); }
+    .lp-viewport-frame.mobile  .lp-media-grid { grid-template-columns: 1fr; }
+    .lp-media-item {
+      background: var(--lp-c-media);
+      color: hsl(218, 20%, 10%);
+      min-height: 70px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-family: 'Space Mono', monospace;
+      font-weight: 700;
+    }
+
+    .lp-code-panel {
+      background: var(--lp-surface);
+      border-left: 1px solid var(--lp-border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .lp-root.dark .lp-code-panel { background: #0a0a0c; }
+    .lp-code-header {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--lp-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .lp-code-label, .lp-code-lang {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--lp-muted);
+    }
+    .lp-code-lang {
+      font-weight: 400;
+      letter-spacing: 0;
+      background: var(--lp-surface2);
+      border: 1px solid var(--lp-border);
+      border-radius: 6px;
+      padding: 2px 8px;
+    }
+    .lp-code-scroll {
+      overflow-y: auto;
+      flex: 1;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .lp-code-scroll pre {
+      margin: 0;
+      font-family: 'Space Mono', monospace;
+      font-size: 13px;
+      line-height: 1.75;
+      white-space: pre-wrap;
+      color: var(--lp-text);
+    }
+    .lp-explain-card {
+      background: var(--lp-surface2);
+      border: 1px solid var(--lp-border);
+      border-radius: var(--lp-radius-sm);
+      padding: 12px 14px;
+      font-size: 13px;
+      color: var(--lp-muted);
+      line-height: 1.55;
+    }
+    .lp-explain-card strong,
+    .lp-explain-card code { color: var(--lp-text); }
+
+    .lp-hidden { display: none !important; }
+
+    @media (max-width: 1100px) { .lp-main { grid-template-columns: 1fr 340px; } }
+    @media (max-width: 800px)  {
+      .lp-main { grid-template-columns: 1fr; }
+      .lp-code-panel { border-left: 0; border-top: 1px solid var(--lp-border); min-height: 280px; }
+      .lp-theme-toggle { margin-left: 0; }
+    }
+    @media (max-width: 600px) {
+      .lp-header { padding: 12px 16px; }
+      .lp-demo { padding: 16px; }
+      .lp-root input[type="range"] { width: 64px; }
+      .lp-demo-header { align-items: flex-start; flex-direction: column; gap: 4px; }
+      .lp-demo-subtitle { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Skip-Link für Barrierefreiheit -->
+  <a class="skip-link" href="#main-content">Zum Hauptinhalt springen</a>
+
+  <div class="page-wrapper">
+
+    <!-- ===== HERO ===== -->
+    <header class="hero" id="hero">
+      <div class="hero__title-block">
+        <h1 class="hero__title">Responsive Webdesign</h1>
+      </div>
+      <nav class="hero__nav" aria-label="Seitennavigation">
+        <ul class="hero__nav-list">
+          <li class="hero__nav-item">
+            <span class="hero__nav-chevron" aria-hidden="true">˅</span>
+            <a class="hero__nav-link" href="#grundlagen">Grundlagen</a>
+          </li>
+          <li class="hero__nav-item">
+            <span class="hero__nav-chevron" aria-hidden="true">˅</span>
+            <a class="hero__nav-link" href="#mobile-first">Mobile-First-Prinzip</a>
+          </li>
+          <li class="hero__nav-item">
+            <span class="hero__nav-chevron" aria-hidden="true">˅</span>
+            <a class="hero__nav-link" href="#media-queries">Media Queries</a>
+          </li>
+          <li class="hero__nav-item">
+            <span class="hero__nav-chevron" aria-hidden="true">˅</span>
+            <a class="hero__nav-link" href="#layout-techniken">Layout-Techniken</a>
+          </li>
+          <li class="hero__nav-item">
+            <span class="hero__nav-chevron" aria-hidden="true">˅</span>
+            <a class="hero__nav-link" href="#best-practices">Best Practices</a>
+          </li>
+          <li class="hero__nav-item">
+            <span class="hero__nav-chevron" aria-hidden="true">˅</span>
+            <a class="hero__nav-link" href="#fazit">Fazit</a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main-content">
+
+      <!-- ===== ZITAT ===== -->
+      <section class="quote" aria-label="Einleitendes Zitat">
+        <p>
+          " <span class="quote__highlight">Responsive Design</span> ist ein Webdesign-Ansatz, bei dem
+          sich Websites <span class="quote__highlight">automatisch</span> an verschiedene
+          Bildschirmgrössen und Geräte <span class="quote__highlight">anpassen.</span> "
+        </p>
+      </section>
+
+      <!-- ===== GRUNDLAGEN ===== -->
+      <section class="section" id="grundlagen" aria-labelledby="grundlagen-title">
+        <h2 class="section__title" id="grundlagen-title">Grundlagen</h2>
+
+        <div class="cards-row">
+          <!-- Karte: Flexibles Layout -->
+          <article class="card">
+            <div class="card__label" aria-hidden="true">Flexibles Layout</div>
+            <div class="card__content">
+              <p class="card__text">
+                Ein flexibles Layout sorgt dafür, dass sich Inhalte dynamisch an verschiedene Bildschirmgrössen anpassen, anstatt mit festen Pixelwerten zu arbeiten.
+              </p>
+              <p class="card__text">
+                Dafür werden relative Einheiten verwendet, damit sich Elemente automatisch skalieren und auf allen Geräten übersichtlich dargestellt bleiben.
+              </p>
+              <p class="card__list-heading">Wichtige relative Einheiten:</p>
+              <ul class="card__list" role="list">
+                <li class="card__list-item"><strong>%</strong> → relativ zur Grösse des Eltern-Elements</li>
+                <li class="card__list-item"><strong>em</strong> → relativ zur Schriftgrösse des Eltern-Elements</li>
+                <li class="card__list-item"><strong>rem</strong> → relativ zur Schriftgrösse des Root-Elements</li>
+                <li class="card__list-item"><strong>vw/vh</strong> (viewport width/height) → 1% der Bildschirmbreite/-höhe</li>
+                <li class="card__list-item"><strong>clamp(px,vw,px)</strong> → definiert einen flexiblen Wert mit Minimum, bevorzugtem Wert und Maximum</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Karte: Viewport -->
+          <article class="card">
+            <div class="card__label" aria-hidden="true">Viewport</div>
+            <div class="card__content">
+              <p class="card__text">
+                Der Viewport ist der sichtbare Bereich einer Website auf einem Gerät und bestimmt, wie Inhalte dargestellt werden. Da verschiedene Geräte unterschiedliche Bildschirmgrössen besitzen, sorgt der Viewport dafür, dass Websites korrekt skaliert und auf mobilen Geräten übersichtlich angezeigt werden.
+              </p>
+              <p class="card__text">Der Viewport wird in HTML festgelegt.</p>
+              <div class="code-block">
+                <code><span class="tag">&lt;head&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">name=</span><span class="value">"viewport"</span>
+    <span class="attr">content=</span><span class="value">"width=device-width,
+    initial-scale=1.0"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/head&gt;</span></code>
+              </div>
+              <p class="code-desc"><strong>width=device-width</strong> → Breite passt sich an Gerätebreite an</p>
+              <p class="code-desc"><strong>initial-scale=1.0</strong> → Seite wird ohne Zoom geladen</p>
+            </div>
+          </article>
+
+          <!-- Karte: Breakpoints -->
+          <article class="card">
+            <div class="card__label" aria-hidden="true">Breakpoints</div>
+            <div class="card__content">
+              <p class="card__text">
+                Breakpoints sind festgelegte Bildschirmbreiten, bei denen sich das Layout einer Website gezielt verändert und somit an verschiedene Geräte angepasst wird.
+              </p>
+              <p class="card__text">
+                Sie werden in CSS mit Media Queries definiert, damit Inhalte auf Smartphones, Tablets und Desktops übersichtlich, lesbar und passend dargestellt bleiben.
+              </p>
+              <div class="code-block">
+                <code><span class="keyword">@media</span> (<span class="property">max-width:</span> <span class="value">768px</span>) {
+  <span class="tag">body</span> {
+    <span class="property">color:</span> <span class="value">lightgreen</span>;
+  }
+}</code>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===== INTERAKTIV 1: Viewport & Breakpoint Tester (direkt integriert) ===== -->
+      <section class="interactive-section" id="viewport-demo" aria-labelledby="viewport-demo-title">
+        <h2 class="section__title" id="viewport-demo-title">Interaktive Breakpoint-Demo</h2>
+
+        <div class="bp-demo-wrap" id="bpDemoWrap">
+          <div class="bp-side-indicators">
+            <div class="bp-side left" id="bpSideLeft">Breakpoint</div>
+            <div class="bp-side right" id="bpSideRight">Viewport</div>
+          </div>
+          <div class="bp-inner">
+            <h3 class="bp-title">Responsive Breakpoint Tester</h3>
+            <div class="bp-cards">
+              <div class="bp-card">
+                Aktueller Breakpoint: <strong id="bpBreakpoint">–</strong>
+              </div>
+              <div class="bp-card">
+                Viewport: <strong id="bpViewport">–</strong>
+              </div>
+              <p class="bp-hint">Fenster skalieren, um die Änderungen live zu sehen.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== MOBILE-FIRST-PRINZIP ===== -->
+      <section class="section" id="mobile-first" aria-labelledby="mobile-first-title">
+        <h2 class="section__title" id="mobile-first-title">Mobile-First-Prinzip</h2>
+        <p class="section__subtitle">Die Gestaltung einer Website kann nach den Ansätzen Mobile First oder Desktop First erfolgen.</p>
+
+        <div class="cards-row cards-row--two">
+          <!-- Karte: Mobile First -->
+          <article class="card">
+            <div class="card__label" aria-hidden="true">Mobile First</div>
+            <div class="card__content">
+              <p class="card__text">
+                Beim Mobile-First-Ansatz wird die Website zunächst für kleine Viewports entwickelt. Anschliessend wird das Layout mithilfe von Breakpoints und <code>min-width</code> schrittweise für grössere Bildschirme erweitert. Da auf Smartphones nur wenig Platz vorhanden ist, konzentriert man sich dabei auf die wichtigsten Inhalte und Funktionen. Die Desktop-Version entsteht somit als Erweiterung der mobilen Ansicht.
+              </p>
+            </div>
+          </article>
+
+          <!-- Karte: Desktop First -->
+          <article class="card">
+            <div class="card__label" aria-hidden="true">Desktop First</div>
+            <div class="card__content">
+              <p class="card__text">
+                Beim Desktop-First-Ansatz wird zuerst die Darstellung für grosse Bildschirme gestaltet. Anpassungen für kleinere Geräte erfolgen anschliessend meist über Breakpoints mit <code>max-width</code>. Hierbei muss man beachten, dass weiterhin eine gute User Experience gewährleistet wird.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===== MEDIA QUERIES ===== -->
+      <section class="section" id="media-queries" aria-labelledby="media-queries-title">
+        <h2 class="section__title" id="media-queries-title">Media Queries</h2>
+
+        <div class="cards-row">
+          <!-- Karte: Was? -->
+          <article class="card">
+            <div class="card__label" aria-hidden="true">Was?</div>
+            <div class="card__content">
+              <p class="card__text">
+                Media Queries sind Bedingungen in CSS. Sie erlauben es, das Layout und einzelne Elemente einer Website an verschiedene Bildschirmgrössen anzupassen. Der Browser prüft die Bedingung – stimmt sie, werden die CSS-Regeln angewendet.
+              </p>
+              <img class="card__image" src="img/Media-Queries-1.jpg" alt="Illustration von Desktop, Tablet und Smartphone die responsive Darstellung zeigen" loading="lazy">
+            </div>
+          </article>
+
+          <!-- Karte: Wo? -->
+          <article class="card">
+            <div class="card__label" aria-hidden="true">Wo?</div>
+            <div class="card__content">
+              <p class="card__text">
+                Media Queries kommen überall dort zum Einsatz, wo sich eine Website an unterschiedliche Geräte anpassen soll:
+              </p>
+              <ul class="card__list" role="list">
+                <li class="card__list-item">Navigation – z.B. horizontales Menü auf dem Desktop, Hamburger-Menü auf dem Handy</li>
+                <li class="card__list-item">Textgrössen – grössere Schrift auf grossen Screens, kleinere auf Smartphones</li>
+                <li class="card__list-item">Anordnung von Elementen – mehrere Spalten auf dem Desktop, eine Spalte auf dem Handy</li>
+                <li class="card__list-item">Ladezeitoptimierung – kleinere Bilder für mobile Geräte laden</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Karte: Wie? -->
+          <article class="card">
+            <div class="card__label" aria-hidden="true">Wie?</div>
+            <div class="card__content">
+              <p class="card__text">
+                Media Queries werden durch <code>@media</code> eingeleitet. Dahinter kommt die Bedingung (max- oder min width). Darin befindet sich unsere CSS-Regel.
+              </p>
+              <div class="code-block">
+                <code><span class="tag">h1</span> { <span class="property">font-size:</span> <span class="value">50px</span>;}
+
+<span class="keyword">@media</span> (<span class="property">max-width:</span> <span class="value">768px</span>) { <span class="tag">h1</span> {
+  <span class="property">font-size:</span> <span class="value">30px</span>; <span class="comment">/* kleiner auf Smartphones */</span> }}</code>
+              </div>
+              <div class="code-block">
+                <code><span class="tag">img</span> { <span class="property">width:</span> <span class="value">500px</span>;}
+
+<span class="keyword">@media</span> (<span class="property">max-width:</span> <span class="value">768px</span>) { <span class="tag">img</span>
+{    <span class="property">width:</span> <span class="value">100%</span>; <span class="comment">/* Bild passt sich der Breite an */</span> }}</code>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===== LAYOUT-TECHNIKEN ===== -->
+      <section class="section" id="layout-techniken" aria-labelledby="grid-title">
+
+        <!-- GRID -->
+        <h2 class="section__title" id="grid-title">Grid</h2>
+
+        <div class="cards-row">
+          <article class="card">
+            <div class="card__label" aria-hidden="true">Was?</div>
+            <div class="card__content">
+              <p class="card__text">
+                CSS Grid ist eine zweidimensionale Layoutmethode. Das bedeutet, man kann gleichzeitig Zeilen und Spalten definieren. Grid eignet sich besonders für komplexe Seitenlayouts, bei denen Elemente exakt positioniert werden sollen.
+              </p>
+              <img class="card__image" src="img/cssgrid_flexbox_fallbacks.png" alt="Schematische Darstellung eines CSS-Grid-Layouts mit farbigen Boxen" loading="lazy">
+            </div>
+          </article>
+          <article class="card">
+            <div class="card__label" aria-hidden="true">Wo?</div>
+            <div class="card__content">
+              <ul class="card__list" role="list">
+                <li class="card__list-item">Webseitenlayouts – z.B. Header, Sidebar, Content, Footer</li>
+                <li class="card__list-item">Dashboards – Kacheln und Widgets anordnen</li>
+                <li class="card__list-item">Bildergalerien – Bilder in einem gleichmässigen Raster</li>
+                <li class="card__list-item">Strukturierung mehrerer Bereiche – wenn mehrere Abschnitte gleichzeitig ausgerichtet werden müssen</li>
+              </ul>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card__label" aria-hidden="true">Wie?</div>
+            <div class="card__content">
+              <ul class="card__css-list" role="list">
+                <li class="card__css-list-item"><code>display: grid</code> – aktiviert Grid am Container</li>
+                <li class="card__css-list-item"><code>grid-template-columns</code> – definiert die Spalten (z.B. 1fr 1fr 1fr für drei gleiche Spalten)</li>
+                <li class="card__css-list-item"><code>grid-template-rows</code> – definiert die Zeilen</li>
+                <li class="card__css-list-item"><code>gap</code> – setzt Abstände zwischen den Elementen</li>
+                <li class="card__css-list-item"><code>grid-column</code> – bestimmt über wie viele Spalten ein Element geht</li>
+                <li class="card__css-list-item"><code>grid-row</code> – bestimmt über wie viele Zeilen ein Element geht</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <!-- FLEXBOX -->
+        <h2 class="section__title" id="flexbox-title">Flexbox</h2>
+
+        <div class="cards-row">
+          <article class="card">
+            <div class="card__label" aria-hidden="true">Was?</div>
+            <div class="card__content">
+              <p class="card__text">
+                Flexbox ist eine eindimensionale Layoutmethode – sie arbeitet entweder in einer Reihe (horizontal) oder in einer Spalte (vertikal), aber nicht beides gleichzeitig. Flexbox ist ideal für die flexible Ausrichtung von Elementen innerhalb eines Bereichs.
+              </p>
+              <img class="card__image" src="img/css-flexbox.png" alt="Flexbox-Darstellung mit Haupt- und Querachse" loading="lazy">
+            </div>
+          </article>
+          <article class="card">
+            <div class="card__label" aria-hidden="true">Wo?</div>
+            <div class="card__content">
+              <ul class="card__list" role="list">
+                <li class="card__list-item">Navigation – Menüpunkte nebeneinander ausrichten</li>
+                <li class="card__list-item">Menüs – Elemente gleichmässig verteilen</li>
+                <li class="card__list-item">Button-Gruppen – Buttons zentrieren oder mit Abstand verteilen</li>
+                <li class="card__list-item">Kleinere Layoutbereiche – z.B. eine Karte mit Icon und Text nebeneinander</li>
+              </ul>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card__label" aria-hidden="true">Wie?</div>
+            <div class="card__content">
+              <ul class="card__css-list" role="list">
+                <li class="card__css-list-item"><code>display: flex</code> – aktiviert Flexbox am Container</li>
+                <li class="card__css-list-item"><code>flex-direction</code> – bestimmt die Richtung (row = Zeile, column = Spalte)</li>
+                <li class="card__css-list-item"><code>justify-content</code> – richtet Elemente entlang der Hauptachse aus (z.B. center, space-between)</li>
+                <li class="card__css-list-item"><code>align-items</code> – richtet Elemente entlang der Querachse aus</li>
+                <li class="card__css-list-item"><code>flex-wrap</code> – erlaubt Umbruch wenn kein Platz mehr da ist</li>
+                <li class="card__css-list-item"><code>gap</code> – setzt Abstände zwischen den Elementen</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <!-- MERKE: Grid vs Flexbox -->
+        <div class="merke" role="region" aria-labelledby="merke-title">
+          <h3 class="merke__title" id="merke-title">Merke</h3>
+          <table class="merke__table">
+            <thead>
+              <tr>
+                <th scope="col"><span class="visually-hidden">Feature</span></th>
+                <th scope="col">Grid</th>
+                <th scope="col">Flexbox</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Dimensionen</td>
+                <td>Zweidimensional</td>
+                <td>Eindimensional</td>
+              </tr>
+              <tr>
+                <td>Einsatz</td>
+                <td>Gesamte Seitenlayouts</td>
+                <td>Einzelne Bereiche</td>
+              </tr>
+              <tr>
+                <td>Stärke</td>
+                <td>Sehr präzise</td>
+                <td>Flexible Verteilung</td>
+              </tr>
+              <tr>
+                <td>Eignung</td>
+                <td>Komplexere Layouts</td>
+                <td>Einfachere Layouts</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===== INTERAKTIV 2: CSS Layout Playground (direkt integriert) ===== -->
+      <section class="interactive-section" id="layout-demo" aria-labelledby="layout-demo-title">
+        <h2 class="section__title" id="layout-demo-title">Interaktive Layout-Demo</h2>
+
+        <div class="layout-playground-wrap">
+          <div class="lp-root" id="lpRoot">
+
+            <header class="lp-header">
+              <div class="lp-header-row">
+                <div class="lp-wordmark">css<span>/</span>layout</div>
+
+                <div class="lp-tab-group">
+                  <button class="lp-tab-btn active" data-lp-tab="layout">Grid &amp; Flexbox</button>
+                  <button class="lp-tab-btn" data-lp-tab="media">Media Queries</button>
+                </div>
+
+                <div class="lp-mode-group" id="lpLayoutModes">
+                  <button class="lp-mode-btn active" data-lp-layout="grid">Grid</button>
+                  <button class="lp-mode-btn" data-lp-layout="flex">Flex</button>
+                </div>
+
+                <div class="lp-mode-group lp-hidden" id="lpViewportModes">
+                  <button class="lp-mode-btn active" data-lp-size="desktop">Desktop</button>
+                  <button class="lp-mode-btn" data-lp-size="tablet">Tablet</button>
+                  <button class="lp-mode-btn" data-lp-size="mobile">Mobile</button>
+                </div>
+
+                <div class="lp-theme-toggle">
+                  <button class="lp-theme-btn active" data-lp-theme="light">Normal</button>
+                  <button class="lp-theme-btn" data-lp-theme="dark">Dark</button>
+                </div>
+              </div>
+
+              <div class="lp-controls" id="lpGridControls">
+                <div class="lp-control">
+                  <label for="lpGridColumnsCount">columns</label>
+                  <select id="lpGridColumnsCount">
+                    <option value="2">2</option>
+                    <option value="3" selected>3</option>
+                    <option value="4">4</option>
+                  </select>
+                </div>
+                <div class="lp-control">
+                  <label for="lpFr1">fr 1</label>
+                  <div class="lp-slider-wrap"><input id="lpFr1" type="range" min="1" max="5" step="0.25" value="1"><span class="lp-slider-val" id="lpFr1Val">1fr</span></div>
+                </div>
+                <div class="lp-control">
+                  <label for="lpFr2">fr 2</label>
+                  <div class="lp-slider-wrap"><input id="lpFr2" type="range" min="1" max="5" step="0.25" value="2"><span class="lp-slider-val" id="lpFr2Val">2fr</span></div>
+                </div>
+                <div class="lp-control" id="lpFr3Control">
+                  <label for="lpFr3">fr 3</label>
+                  <div class="lp-slider-wrap"><input id="lpFr3" type="range" min="1" max="5" step="0.25" value="1"><span class="lp-slider-val" id="lpFr3Val">1fr</span></div>
+                </div>
+                <div class="lp-control" id="lpFr4Control">
+                  <label for="lpFr4">fr 4</label>
+                  <div class="lp-slider-wrap"><input id="lpFr4" type="range" min="1" max="5" step="0.25" value="1"><span class="lp-slider-val" id="lpFr4Val">1fr</span></div>
+                </div>
+                <div class="lp-control">
+                  <label for="lpGridGap">gap</label>
+                  <div class="lp-slider-wrap"><input id="lpGridGap" type="range" min="0" max="32" value="10"><span class="lp-slider-val" id="lpGridGapVal">10px</span></div>
+                </div>
+              </div>
+
+              <div class="lp-controls lp-hidden" id="lpFlexControls">
+                <div class="lp-control">
+                  <label for="lpFlexDirection">direction</label>
+                  <select id="lpFlexDirection">
+                    <option value="row">row</option>
+                    <option value="column">column</option>
+                    <option value="row-reverse">row-reverse</option>
+                    <option value="column-reverse">column-reverse</option>
+                  </select>
+                </div>
+                <div class="lp-control">
+                  <label for="lpJustifyContent">justify</label>
+                  <select id="lpJustifyContent">
+                    <option value="flex-start">flex-start</option>
+                    <option value="center">center</option>
+                    <option value="flex-end">flex-end</option>
+                    <option value="space-between">space-between</option>
+                    <option value="space-around">space-around</option>
+                    <option value="space-evenly">space-evenly</option>
+                  </select>
+                </div>
+                <div class="lp-control">
+                  <label for="lpAlignItems">align</label>
+                  <select id="lpAlignItems">
+                    <option value="center">center</option>
+                    <option value="flex-start">flex-start</option>
+                    <option value="flex-end">flex-end</option>
+                    <option value="stretch">stretch</option>
+                  </select>
+                </div>
+              </div>
+            </header>
+
+            <div class="lp-main">
+              <section class="lp-demo">
+                <!-- Grid Card -->
+                <div class="lp-demo-card" id="lpGridCard">
+                  <div class="lp-demo-header">
+                    <div class="lp-demo-title" style="color: var(--lp-c-grid)">CSS Grid</div>
+                    <div class="lp-demo-subtitle">1fr · 2fr · 1fr direkt sichtbar</div>
+                  </div>
+                  <div class="lp-grid-demo" id="lpGridDemo">
+                    <div class="lp-grid-item">1</div><div class="lp-grid-item">2</div><div class="lp-grid-item">3</div>
+                    <div class="lp-grid-item">4</div><div class="lp-grid-item">5</div><div class="lp-grid-item">6</div>
+                  </div>
+                </div>
+
+                <!-- Flex Card -->
+                <div class="lp-demo-card lp-hidden" id="lpFlexCard">
+                  <div class="lp-demo-header">
+                    <div class="lp-demo-title" style="color: var(--lp-c-flex)">Flexbox</div>
+                    <div class="lp-demo-subtitle">Hauptachse sofort erkennen</div>
+                  </div>
+                  <div class="lp-flex-demo" id="lpFlexDemo">
+                    <div class="lp-flex-item">1</div><div class="lp-flex-item">2</div><div class="lp-flex-item">3</div>
+                    <div class="lp-flex-item">4</div><div class="lp-flex-item">5</div>
+                  </div>
+                  <div class="lp-axis-info">
+                    <div class="lp-axis-badge" id="lpAxisMainLabel">Hauptachse: row</div>
+                  </div>
+                </div>
+
+                <!-- Media Card -->
+                <div class="lp-demo-card lp-hidden" id="lpMediaCard">
+                  <div class="lp-demo-header">
+                    <div class="lp-demo-title" style="color: var(--lp-c-media)">Media Queries</div>
+                    <div class="lp-demo-subtitle">Desktop, Tablet, Mobile</div>
+                  </div>
+                  <div class="lp-viewport-shell">
+                    <span class="lp-viewport-label" id="lpVpLabel">Desktop</span>
+                    <div class="lp-viewport-frame desktop" id="lpMediaFrame">
+                      <div class="lp-media-grid">
+                        <div class="lp-media-item">1</div>
+                        <div class="lp-media-item">2</div>
+                        <div class="lp-media-item">3</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <aside class="lp-code-panel">
+                <div class="lp-code-header">
+                  <span class="lp-code-label">Live CSS</span>
+                  <span class="lp-code-lang">CSS</span>
+                </div>
+                <div class="lp-code-scroll">
+                  <pre id="lpCodeOutput"></pre>
+                  <div class="lp-explain-card" id="lpExplainCard"></div>
+                </div>
+              </aside>
+            </div>
+
+          </div><!-- /.lp-root -->
+        </div><!-- /.layout-playground-wrap -->
+      </section>
+
+      <!-- ===== BEST PRACTICES UND HÄUFIGE FEHLER ===== -->
+      <section class="section" id="best-practices" aria-labelledby="best-practices-title">
+        <h2 class="section__title" id="best-practices-title">Best Practices und häufige Fehler</h2>
+
+        <div class="cards-row">
+          <!-- Navigation -->
+          <article class="card">
+            <div class="card__label" aria-hidden="true">Navigation</div>
+            <div class="card__content">
+              <p class="do-label">Do</p>
+              <ul class="card__do-list" role="list">
+                <li>Burger Menü Mobil</li>
+              </ul>
+              <p class="dont-label">Don't</p>
+              <ul class="card__dont-list" role="list">
+                <li>Inhalte verstecken</li>
+                <li>Hamburger-Menü auf Desktop</li>
+                <li>Hover-Effekt im mobilen</li>
+              </ul>
+              <img class="card__image" src="img/594BBB0B-8EA1-461E-AEEC-ED23C15A972F.jpg" alt="Zwei Smartphones mit korrektem Burger-Menü-Layout" loading="lazy">
+            </div>
+          </article>
+
+          <!-- Bilder -->
+          <article class="card">
+            <div class="card__label" aria-hidden="true">Bilder</div>
+            <div class="card__content">
+              <p class="do-label">Do</p>
+              <ul class="card__do-list" role="list">
+                <li>Bilder begrenzen</li>
+                <li>im Mobilen über / unter Text platzieren</li>
+                <li><code>object-fit: contain;</code> nutzen, um Verzerrung zu meiden</li>
+              </ul>
+              <p class="dont-label">Don't</p>
+              <ul class="card__dont-list" role="list">
+                <li>Feste Breitenwerte</li>
+                <li>Zu lange Ladezeiten (zu gross)</li>
+              </ul>
+              <img class="card__image" src="img/106F08A5-463B-4CB0-B90F-113DF328E939.jpg" alt="Vergleich Bildverzerrung vs. korrekte Darstellung mit object-fit auf Smartphones" loading="lazy">
+            </div>
+          </article>
+
+          <!-- Typografie -->
+          <article class="card">
+            <div class="card__label" aria-hidden="true">Typografie</div>
+            <div class="card__content">
+              <p class="do-label">Do</p>
+              <ul class="card__do-list" role="list">
+                <li>skalierbar durch Code: <code>font-size: clamp(1rem, 2.5vw, 2rem);</code></li>
+                <li>sattes Schriftbild</li>
+                <li>media queries bei Schrift nutzen</li>
+                <li>ZAB an Schriftgrösse anpassen (120-149% der Schriftgrösse)</li>
+                <li>rel. Einheit nutzen (em / rem)</li>
+              </ul>
+              <p class="dont-label">Don't</p>
+              <ul class="card__dont-list" role="list">
+                <li>Schriftgrösse zu klein / zu gross</li>
+                <li>Schrift nicht lesbar</li>
+                <li>Zeilenabstand zu gering</li>
+                <li>Zeilenlänge zu lang</li>
+                <li>Keine typografischen Freiräume</li>
+              </ul>
+              <img class="card__image" src="img/F92FFFC2-D8DD-4647-ABDF-09CC91CAAB19.jpg" alt="Vergleich von schlechter und guter Typografie in Newsletter-Layouts" loading="lazy">
+            </div>
+          </article>
+        </div>
+
+        <div class="cards-row cards-row--two">
+          <!-- Weitere Fehler -->
+          <article class="card">
+            <div class="card__label" aria-hidden="true">Weitere Fehler</div>
+            <div class="card__content">
+              <ul class="card__list" role="list">
+                <li class="card__list-item">Farbkontrast zu gering</li>
+                <li class="card__list-item">Interaktionsflächen zu klein</li>
+                <li class="card__list-item">zu viele Informationen</li>
+                <li class="card__list-item">Website vor Veröffentlichung nicht getestet</li>
+                <li class="card__list-item">nicht barrierefrei</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Tipps -->
+          <article class="card">
+            <div class="card__label" aria-hidden="true">Tipps</div>
+            <div class="card__content">
+              <ul class="card__link-list" role="list">
+                <li>Kontrast überprüfen: <a href="https://snook.ca/technical/colour_contrast/colour.html" target="_blank" rel="noopener noreferrer">snook.ca/technical/colour_contrast/colour.html</a></li>
+                <li>Schriftgrösse Bildschirm: <a href="https://typescale.com/" target="_blank" rel="noopener noreferrer">typescale.com</a></li>
+                <li>Bildgrösse verringern: <a href="https://squoosh.app/" target="_blank" rel="noopener noreferrer">squoosh.app</a></li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===== FAZIT ===== -->
+      <section class="section" id="fazit" aria-labelledby="fazit-title">
+        <h2 class="section__title" id="fazit-title">Fazit</h2>
+        <p class="section__subtitle">
+          Responsive Webdesign ist heute unverzichtbar. Durch flexible Layouts, Media Queries und moderne CSS-Techniken wie Grid und Flexbox lassen sich Websites erstellen, die auf jedem Gerät optimal aussehen. Der Mobile-First-Ansatz hilft dabei, von Anfang an nutzerfreundlich zu denken und Inhalte priorisiert aufzubauen.
+        </p>
+      </section>
+
+    </main>
+
+    <footer role="contentinfo">
+      <p class="footer__text">
+        Präsentation Responsive Webdesign | Ronia Stiller, Julia Grünewald & Felix Metz
+      </p>
+    </footer>
+
+  </div><!-- /.page-wrapper -->
+
+
+  <!-- =============================================
+       SCRIPT: Viewport-Breakpoint-Tester
+       ============================================= -->
+  <script>
+    (function () {
+      const wrap        = document.getElementById('bpDemoWrap');
+      const bpEl        = document.getElementById('bpBreakpoint');
+      const vpEl        = document.getElementById('bpViewport');
+      const sideLeft    = document.getElementById('bpSideLeft');
+      const sideRight   = document.getElementById('bpSideRight');
+
+      const classes = ['bp-mobile', 'bp-wide-mobile', 'bp-tablet', 'bp-desktop', 'bp-monitor'];
+
+      function updateBP() {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        let bp = '';
+        let cls = '';
+
+        if      (w <= 479)                   { bp = 'Mobile (≤479px)';        cls = 'bp-mobile'; }
+        else if (w >= 480  && w <= 767)      { bp = 'Wide Mobile (480–767px)'; cls = 'bp-wide-mobile'; }
+        else if (w >= 768  && w <= 959)      { bp = 'Tablet (768–959px)';     cls = 'bp-tablet'; }
+        else if (w >= 960  && w <= 1219)     { bp = 'Desktop (960–1219px)';   cls = 'bp-desktop'; }
+        else                                 { bp = 'Monitor (≥1220px)';      cls = 'bp-monitor'; }
+
+        classes.forEach(c => wrap.classList.remove(c));
+        wrap.classList.add(cls);
+
+        bpEl.textContent = bp;
+        vpEl.textContent = w + 'px × ' + h + 'px';
+        sideLeft.textContent  = bp;
+        sideRight.textContent = w + 'px × ' + h + 'px';
+      }
+
+      window.addEventListener('resize', updateBP);
+      updateBP();
+    })();
+  </script>
+
+  <!-- =============================================
+       SCRIPT: CSS Layout Playground
+       ============================================= -->
+  <script>
+    (function () {
+      const root = document.getElementById('lpRoot');
+      const $ = id => document.getElementById(id);
+
+      const state = { tab: 'layout', layout: 'grid', viewport: 'desktop', theme: 'light' };
+
+      const els = {
+        tabBtns:         root.querySelectorAll('.lp-tab-btn'),
+        themeBtns:       root.querySelectorAll('.lp-theme-btn'),
+        layoutModes:     $('lpLayoutModes'),
+        viewportModes:   $('lpViewportModes'),
+        gridControls:    $('lpGridControls'),
+        flexControls:    $('lpFlexControls'),
+        gridCard:        $('lpGridCard'),
+        flexCard:        $('lpFlexCard'),
+        mediaCard:       $('lpMediaCard'),
+        gridDemo:        $('lpGridDemo'),
+        flexDemo:        $('lpFlexDemo'),
+        mediaFrame:      $('lpMediaFrame'),
+        vpLabel:         $('lpVpLabel'),
+        axisLabel:       $('lpAxisMainLabel'),
+        gridColumnsCount:$('lpGridColumnsCount'),
+        fr1:    $('lpFr1'),    fr1Val: $('lpFr1Val'),
+        fr2:    $('lpFr2'),    fr2Val: $('lpFr2Val'),
+        fr3:    $('lpFr3'),    fr3Val: $('lpFr3Val'),   fr3Control: $('lpFr3Control'),
+        fr4:    $('lpFr4'),    fr4Val: $('lpFr4Val'),   fr4Control: $('lpFr4Control'),
+        gridGap:$('lpGridGap'),gridGapVal: $('lpGridGapVal'),
+        flexDirection:   $('lpFlexDirection'),
+        justifyContent:  $('lpJustifyContent'),
+        alignItems:      $('lpAlignItems'),
+        codeOutput:      $('lpCodeOutput'),
+        explainCard:     $('lpExplainCard')
+      };
+
+      function toggleHidden(el, hide) { el.classList.toggle('lp-hidden', hide); }
+      function setActive(btns, attr, val) { btns.forEach(btn => btn.classList.toggle('active', btn.dataset[attr] === val)); }
+      function formatFr(v) { return Number(v).toString().replace('.', ',') + 'fr'; }
+      function setControlDisabled(ctrl, disabled) {
+        ctrl.classList.toggle('disabled', disabled);
+        ctrl.querySelectorAll('input, select').forEach(i => i.disabled = disabled);
+      }
+      function getGridColumns() {
+        const count = Number(els.gridColumnsCount.value);
+        return [els.fr1.value, els.fr2.value, els.fr3.value, els.fr4.value]
+          .slice(0, count).map(v => Number(v) + 'fr').join(' ');
+      }
+      function renderCode(css) { els.codeOutput.textContent = css; }
+
+      function clearColumnFocus() {
+        els.gridDemo.classList.remove('dim');
+        [...els.gridDemo.children].forEach(i => i.classList.remove('active-col'));
+      }
+      function focusColumn(colIdx) {
+        clearColumnFocus();
+        const count = Number(els.gridColumnsCount.value);
+        if (colIdx > count) return;
+        els.gridDemo.classList.add('dim');
+        [...els.gridDemo.children].forEach((item, idx) => {
+          if ((idx % count + 1) === colIdx) item.classList.add('active-col');
+        });
+      }
+
+      function update() {
+        const isLayout = state.tab === 'layout';
+        const isGrid   = isLayout && state.layout === 'grid';
+        const isFlex   = isLayout && state.layout === 'flex';
+        const isMedia  = state.tab === 'media';
+
+        toggleHidden(els.layoutModes,  isMedia);
+        toggleHidden(els.viewportModes, isLayout);
+        toggleHidden(els.gridControls, !isGrid);
+        toggleHidden(els.flexControls, !isFlex);
+        toggleHidden(els.gridCard,     !isGrid);
+        toggleHidden(els.flexCard,     !isFlex);
+        toggleHidden(els.mediaCard,    !isMedia);
+
+        applyCSS();
+      }
+
+      function applyCSS() {
+        root.classList.toggle('dark', state.theme === 'dark');
+
+        const count   = Number(els.gridColumnsCount.value);
+        const columns = getGridColumns();
+        const gap     = els.gridGap.value;
+
+        [1,2,3,4].forEach(i => els['fr' + i + 'Val'].textContent = formatFr(els['fr' + i].value));
+        setControlDisabled(els.fr3Control, count < 3);
+        setControlDisabled(els.fr4Control, count < 4);
+        els.gridGapVal.textContent = gap + 'px';
+
+        Object.assign(els.gridDemo.style, { gridTemplateColumns: columns, gap: gap + 'px' });
+
+        const direction = els.flexDirection.value;
+        const justify   = els.justifyContent.value;
+        const align     = els.alignItems.value;
+
+        Object.assign(els.flexDemo.style, { flexDirection: direction, justifyContent: justify, alignItems: align, gap: '10px' });
+        els.flexDemo.classList.toggle('is-column', direction.includes('column'));
+        els.axisLabel.textContent = direction.includes('row') ? 'Hauptachse: horizontal' : 'Hauptachse: vertikal';
+
+        const vp = state.viewport;
+        els.mediaFrame.className = 'lp-viewport-frame ' + vp;
+        els.vpLabel.textContent = { desktop: 'Desktop', tablet: 'Tablet', mobile: 'Mobile' }[vp];
+
+        if (state.tab === 'layout' && state.layout === 'grid') {
+          renderCode(`.container {\n  display: grid;\n  grid-template-columns: ${columns};\n  gap: ${gap}px;\n}`);
+          els.explainCard.innerHTML = `<strong>Grid</strong> teilt Fläche in Spalten. Die <code>fr</code>-Werte bestimmen das Verhältnis: <code>1fr 2fr 1fr</code> macht die Mitte doppelt so breit.`;
+        }
+        if (state.tab === 'layout' && state.layout === 'flex') {
+          renderCode(`.container {\n  display: flex;\n  flex-direction: ${direction};\n  justify-content: ${justify};\n  align-items: ${align};\n  gap: 10px;\n}`);
+          els.explainCard.innerHTML = `<strong>Flexbox</strong> richtet Elemente entlang einer Hauptachse aus. <code>justify-content</code> arbeitet auf der Hauptachse, <code>align-items</code> auf der Querachse.`;
+        }
+        if (state.tab === 'media') {
+          renderCode(`.cards {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n}\n\n@media (max-width: 900px) {\n  .cards { grid-template-columns: repeat(2, 1fr); }\n}\n\n@media (max-width: 500px) {\n  .cards { grid-template-columns: 1fr; }\n}`);
+          els.explainCard.innerHTML = `<strong>Media Queries</strong> ändern Layouts je nach Bildschirmbreite. So werden aus 3 Spalten auf Mobile automatisch 1 Spalte.`;
+        }
+      }
+
+      els.tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.tab = btn.dataset.lpTab;
+          els.tabBtns.forEach(b => b.classList.toggle('active', b === btn));
+          update();
+        });
+      });
+
+      els.themeBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.theme = btn.dataset.lpTheme;
+          els.themeBtns.forEach(b => b.classList.toggle('active', b === btn));
+          applyCSS();
+        });
+      });
+
+      root.querySelectorAll('.lp-mode-btn[data-lp-layout]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.layout = btn.dataset.lpLayout;
+          setActive(root.querySelectorAll('.lp-mode-btn[data-lp-layout]'), 'lpLayout', state.layout);
+          update();
+        });
+      });
+
+      root.querySelectorAll('.lp-mode-btn[data-lp-size]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.viewport = btn.dataset.lpSize;
+          setActive(root.querySelectorAll('.lp-mode-btn[data-lp-size]'), 'lpSize', state.viewport);
+          applyCSS();
+        });
+      });
+
+      root.querySelectorAll('select, input[type="range"]').forEach(el => {
+        el.addEventListener('input', applyCSS);
+      });
+
+      [els.fr1, els.fr2, els.fr3, els.fr4].forEach((slider, idx) => {
+        slider.addEventListener('input',        () => focusColumn(idx + 1));
+        slider.addEventListener('focus',        () => focusColumn(idx + 1));
+        slider.addEventListener('pointerenter', () => focusColumn(idx + 1));
+        slider.addEventListener('pointerleave', clearColumnFocus);
+        slider.addEventListener('blur',         clearColumnFocus);
+      });
+
+      update();
+    })();
+  </script>
+
+</body>
+</html>
